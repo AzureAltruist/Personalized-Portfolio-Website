@@ -1,0 +1,435 @@
+/* =========================================================
+   Design tokens — "Blueprint Console"
+   Paper background, drafting-blue accent, warm spot-color
+   reserved for a single status. Monospace used only for
+   literal metadata, never for headings/body.
+   ========================================================= */
+:root {
+  --paper: #f3f6fa;
+  --ink: #16233a;
+  --ink-soft: #4a5b74;
+  --accent: #2a5db0;
+  --accent-warm: #c6631f;
+  --line: #d3deea;
+  --panel-dark: #101b2d;
+  --panel-text: #eaf0f8;
+  --panel-text-soft: #a9bcd6;
+
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --rail-width: 220px;
+  --max-content: 720px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a { color: var(--accent); }
+
+img { max-width: 100%; }
+
+/* -----------------------------------------------------------
+   Rail — acts like a drafting title block: identity + nav.
+   Fixed on desktop, collapses to a top bar under 800px.
+   ----------------------------------------------------------- */
+.rail {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--rail-width);
+  padding: 2.5rem 1.75rem;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  overflow-y: auto;
+}
+
+.rail .name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.rail .role {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.rail nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.rail nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.15rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.rail nav a:hover,
+.rail nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.rail .socials {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.rail .socials a { color: var(--ink-soft); text-decoration: none; }
+.rail .socials a:hover { color: var(--accent); }
+
+.rail .admin-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+/* -----------------------------------------------------------
+   Main content
+   ----------------------------------------------------------- */
+main {
+  margin-left: var(--rail-width);
+  padding: 3.5rem 2.5rem 6rem;
+}
+
+.content {
+  max-width: var(--max-content);
+}
+
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+h1 .underline {
+  background: linear-gradient(to top, color-mix(in srgb, var(--accent-warm) 35%, transparent) 0 0.4em, transparent 0.4em);
+}
+
+.lede {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+section { margin-top: 3.5rem; }
+
+section > h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Skills chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chips li {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+/* Featured project block on the home page */
+.featured {
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.featured .meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-warm);
+}
+
+.featured h3 { margin: 0; font-size: 1.15rem; }
+.featured p { margin: 0; color: var(--ink-soft); }
+
+.btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.55rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border: 1px solid var(--accent);
+}
+
+.btn:hover { background: color-mix(in srgb, var(--accent) 85%, black); }
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+/* -----------------------------------------------------------
+   Filters — plain radio groups + the general sibling
+   combinator. No JS: the browser's own ~checked state
+   drives which cards are shown. Two independent groups
+   (status, language) combine as AND once you leave "All".
+   ----------------------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-group .group-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.filter-group .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-group input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-group label {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.filter-group input[type="radio"]:checked + label {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Card grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.card {
+  background: var(--paper);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.card .meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.card .meta .status-in-progress { color: var(--accent-warm); }
+
+.card h3 { margin: 0; font-size: 1rem; }
+.card p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+
+/* Hide cards that don't match the active filters.
+   Default: nothing hidden (both groups start on "All"). */
+#status-completed:checked ~ .grid .card:not([data-status="completed"]),
+#status-progress:checked ~ .grid .card:not([data-status="in-progress"]),
+#status-planned:checked ~ .grid .card:not([data-status="planned"]) {
+  display: none;
+}
+
+#lang-js:checked ~ .grid .card:not([data-lang~="js"]),
+#lang-py:checked ~ .grid .card:not([data-lang~="py"]),
+#lang-java:checked ~ .grid .card:not([data-lang~="java"]),
+#lang-sql:checked ~ .grid .card:not([data-lang~="sql"]) {
+  display: none;
+}
+
+/* Detail panel / Side panel:
+    Clicking a card slides a panel with the matching <aside id="..."> 
+*/
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 27, 45, 0);
+  pointer-events: none;
+  transition: background 0.25s ease;
+  z-index: 5;
+}
+
+body:has(.panel:target) .backdrop {
+  background: rgba(16, 27, 45, 0.45);
+  pointer-events: auto;
+}
+
+.panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(420px, 90vw);
+  background: var(--panel-dark);
+  color: var(--panel-text);
+  padding: 2.5rem 2rem;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  z-index: 6;
+}
+
+.panel:target { transform: translateX(0); }
+
+.panel .meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--panel-text-soft);
+}
+
+.panel h3 { margin: 0.5rem 0 1rem; font-size: 1.3rem; }
+.panel p { color: var(--panel-text-soft); }
+
+.panel-close {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--panel-text-soft);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border: 1px solid var(--panel-text-soft);
+  padding: 0.3rem 0.7rem;
+}
+
+.panel-close:hover { color: #fff; border-color: #fff; }
+
+.panel .btn { margin-top: 1.5rem; }
+
+/* Admin mockup site */
+.admin-banner {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-warm);
+  border: 1px dashed var(--accent-warm);
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-table th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.admin-table .row-actions a {
+  font-size: 0.8rem;
+  margin-right: 0.75rem;
+  text-decoration: none;
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 420px;
+}
+
+.admin-form label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  color: var(--ink-soft);
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* Mobile Structure Design: top-bar */
+@media (max-width: 800px) {
+  .rail {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 1.25rem 1.5rem;
+    gap: 1.25rem;
+  }
+  .rail .socials { margin-top: 0; flex-direction: row; gap: 1rem; }
+  .rail nav { flex-direction: row; gap: 1rem; }
+  main { margin-left: 0; padding: 2rem 1.25rem 4rem; }
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .panel, .backdrop, html { transition: none; scroll-behavior: auto; }
+}
