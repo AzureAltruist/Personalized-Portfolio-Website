@@ -372,7 +372,13 @@ footer {
   color: var(--ink-soft);
 }
 
+/* Colour of Project Status being orange if "In progress" */
 .card .meta .status-in-progress { color: var(--accent-warm); }
+
+/* Colour for Project Status being blue if "Planned" */
+.card .meta .status-planned { color: var(--accent); }
+
+.card .meta .status-complete { color:greenyellow}
 
 .card h3 { margin: 0; font-size: 1rem; }
 .card p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
@@ -392,8 +398,9 @@ footer {
   display: none;
 }
 
-/* Detail panel / Side panel:
-    Clicking a card slides a panel with the matching <aside id="..."> 
+/* 
+    Detail panels / Side panels:
+    Clicking a box slides a panel with the matching <aside id="..."> 
 */
 .backdrop {
   position: fixed;
