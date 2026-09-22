@@ -162,6 +162,7 @@ h1 .underline {
 
 .hero .line.dim { color: var(--ink-soft); font-weight: 500; }
 
+/* Animation for the "cursor" to blink */
 .cursor {
   display: inline-block;
   width: 0.5ch;
