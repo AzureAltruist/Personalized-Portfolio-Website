@@ -6,4 +6,4 @@ Starter structure:
 - `/css` for stylesheets
 - `/js` for JavaScript files
 
-Current entry point: `/html/index.html` (links to `/css/styles.css` and `/js/main.js`).
+Current entry point: `index.html` (links to `/css/styles.css` and `/js/main.js`).
