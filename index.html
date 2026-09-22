@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elmin P.</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/clock.js" defer> </script>
 </head>
 <body>
 
@@ -28,11 +29,31 @@
   <main>
     <div class="content">
 
-      <h1>Hello, I'm Elmin — I build <span class="underline">small, working things</span> while studying software engineering.</h1>
+      <div class="hero">
+        <p class="line">Elmin P.<span class="cursor">&nbsp;</span></p>
+        <p class="line dim">Software engineering student, SDU.</p>
+        <p class="line dim">I build small, working things.</p>
+      </div>
       <p class="lede">
-        Technical Faculty student at the University of Southern Denmark (SDU), currently
-        splitting time between coursework, a distributed-systems team project, and a few things I build for fun on the side.
+        Technical Faculty student at the University of Southern Denmark, currently
+        splitting time between coursework, a distributed-systems team project, and
+        a few things I build for fun on the side.
       </p>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="value">SDU</span>
+          <span class="label">Technical Faculty</span>
+        </div>
+        <div class="stat">
+          <span class="value">Ambassador</span>
+          <span class="label">Faculty role</span>
+        </div>
+        <div class="stat">
+          <span class="value">Sept 2026</span>
+          <span class="label">Starting as Student Mentor</span>
+        </div>
+      </div>
 
       <section aria-labelledby="skills-heading">
         <h2 id="skills-heading">Skills</h2>
@@ -51,29 +72,58 @@
       <section aria-labelledby="featured-heading">
         <h2 id="featured-heading">Currently building</h2>
         <div class="featured">
-          <p class="meta">In progress - Javascript - Team project</p>
+          <p class="meta">In progress - Java - Team project</p>
           <h3>Interactive Distributed Software Systems</h3>
           <p>
             Third-semester project exploring interactive, distributed application
-            design in a microservice architecture through to a working collaborated system.
+            design within a microservice architecture through to a working collaborated by making a Music Streaming Application.
           </p>
-          <a class="btn ghost" href="projects.html">See all projects →</a>
+          <a class="btn ghost" href="projects.html">See all projects -></a>
+        </div>
+      </section>
+
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <div class="timeline">
+          <div class="role-row">
+            <div>
+              <h3>Student Mentor</h3>
+              <p class="org">SDU Technical Faculty</p>
+            </div>
+            <p class="when">Starting Sept 2026</p>
+          </div>
+          <div class="role-row">
+            <div>
+              <h3>Ambassador</h3>
+              <p class="org">SDU Technical Faculty</p>
+            </div>
+            <p class="when">Current</p>
+          </div>
+          <div class="role-row">
+            <div>
+              <h3>Software Engineering Student</h3>
+              <p class="org">University of Southern Denmark</p>
+            </div>
+            <p class="when">In progress</p>
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
         <p class="lede">
-          I'm an Ambassador for the Technical Faculty and Student
-          Mentor for new students this September. Outside of coursework, I like
-          picking small self-contained problems - automation scripts, tooling,
-          the occasional game hack - and seeing them through to something that
-          (eventually) runs.
+          Outside of coursework, I like picking small self-contained problems –
+          automation scripts, tooling, the occasional game hack – and seeing
+          them through to something that actually runs.
         </p>
       </section>
 
       <footer>
-        <p>Built with plain HTML &amp; CSS &#x2022; <a href="admin.html">Admin</a></p>
+        <p class="mantra">Still learning. Still shipping.</p>
+        <p>Built with plain HTML &amp; CSS ·
+          <a href="https://github.com/AzureAltruist" target="_blank" rel="noopener">peek my code</a> ·
+          <a href="admin.html">Admin</a>
+        </p>
       </footer>
 
     </div>
