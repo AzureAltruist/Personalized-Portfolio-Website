@@ -3,15 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personalized Portfolio</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <title>Elmin P.</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <nav class="rail" aria-label="Primary">
+    <div>
+      <p class="name">Elmin Pitarevic</p>
+      <p class="role">Software Engineering Student, SDU</p>
+    </div>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <div class="socials">
+      <a href="https://github.com/AzureAltruist" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:you@example.com">Email</a>
+    </div>
+  </nav>
+
   <main>
-    <h1>Personalized Portfolio</h1>
-    <p>Starter structure ready for your custom HTML, CSS, and JavaScript.</p>
+    <div class="content">
+
+      <h1>Hello, I'm Elmin — I build <span class="underline">small, working things</span> while studying software engineering.</h1>
+      <p class="lede">
+        Technical Faculty student at the University of Southern Denmark (SDU), currently
+        splitting time between coursework, a distributed-systems team project, and a few things I build for fun on the side.
+      </p>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <ul class="chips">
+          <li>JavaScript</li>
+          <li>Java</li>
+          <li>Python</li>
+          <li>SQL</li>
+          <li>OOP &amp; design patterns</li>
+          <li>Distributed systems</li>
+          <li>Git</li>
+          <li>HTML &amp; CSS</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Currently building</h2>
+        <div class="featured">
+          <p class="meta">In progress - Javascript - Team project</p>
+          <h3>Interactive Distributed Software Systems</h3>
+          <p>
+            Third-semester project exploring interactive, distributed application
+            design in a microservice architecture through to a working collaborated system.
+          </p>
+          <a class="btn ghost" href="projects.html">See all projects →</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p class="lede">
+          I'm an Ambassador for the Technical Faculty and Student
+          Mentor for new students this September. Outside of coursework, I like
+          picking small self-contained problems - automation scripts, tooling,
+          the occasional game hack - and seeing them through to something that
+          (eventually) runs.
+        </p>
+      </section>
+
+      <footer>
+        <p>Built with plain HTML &amp; CSS &#x2022; <a href="admin.html">Admin</a></p>
+      </footer>
+
+    </div>
   </main>
 
-  <script src="js/main.js"></script>
 </body>
 </html>
