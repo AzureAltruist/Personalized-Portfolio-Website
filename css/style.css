@@ -484,7 +484,9 @@ body:has(.panel:target) .backdrop {
   font-weight: 400;
 }
 
-.admin-table .row-actions a {
+.admin-table .row-actions a,
+.admin-table .row-actions button
+{
   font-size: 0.8rem;
   margin-right: 0.75rem;
   text-decoration: none;
@@ -514,6 +516,42 @@ body:has(.panel:target) .backdrop {
   font-family: inherit;
   font-size: 0.95rem;
 }
+
+.field-error {
+  display: block;
+  min-height: 1.1em;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--accent-warm);
+}
+
+/* Admin Page/Panel */
+.admin-form input[aria-invalid="true"]
+.admin-form select[aria-invalid="true"]
+.admin-form textarea[aria-invalid="true"] {
+  border-color: var(--accent-warm);
+}
+
+.form-feedback {
+  font-size: 0.85rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+
+.form-feedback.succes {border-color: var(--accent); color: var(--accent);}
+.form-feedback.error {border-color: var(--accent-warm); columns: var(--accent-warm);}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.link-btn:hover {text-decoration: underline;}
 
 /* Mobile Structure Design: top-bar */
 @media (max-width: 800px) {
