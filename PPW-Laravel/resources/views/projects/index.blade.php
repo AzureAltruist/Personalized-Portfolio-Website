@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Elmin</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/panel.js" defer></script>
-  <script src="js/clock.js" defer></script>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <script src="{{ asset('js./panel.js') }}" defer></script>
+  <script src="{{ asset('js./clock.js') }}" defer></script>
 </head>
 <body>
 
@@ -17,9 +17,9 @@
       <p class="clock"><span id="local-time"></span></p>
     </div>
     <nav>
-      <a href="index.html">Home</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="admin.html">Admin</a>
+      <a href="{{ url('/') }}">Home</a>
+      <a href="{{ url('/projects') }}">Projects</a>
+      <a href="{{ url('/projects/admin') }}">Admin</a>
     </nav>
     <div class="socials">
       <a href="https://github.com/AzureAltruist" target="_blank" rel="noopener">GitHub</a>

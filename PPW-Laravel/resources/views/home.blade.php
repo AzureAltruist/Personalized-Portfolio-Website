@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elmin Pitarevic.</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/clock.js" defer> </script>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <script src="{{ asset('js./clock.js') }}" defer> </script>
 </head>
 <body>
 
@@ -16,9 +16,9 @@
       <p class="clock"><span id="local-time"></span></p>
     </div>
     <nav>
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="admin.html">Admin</a>
+      <a href="{{ url('/') }}">Home</a>
+      <a href="{{ url('/projects') }}">Projects</a>
+      <a href="{{ url('/projects/admin') }}">Admin</a>
     </nav>
     <div class="socials">
       <a href="https://github.com/AzureAltruist" target="_blank" rel="noopener">GitHub</a>
@@ -79,7 +79,7 @@
             Third-semester project exploring interactive, distributed application
             design within a microservice architecture through to a working collaborated by making a Music Streaming Application.
           </p>
-          <a class="btn ghost" href="projects.html">See all projects -></a>
+          <a class="btn ghost" href="{{ url('/projects') }}">See all projects -></a>
         </div>
       </section>
 
@@ -124,6 +124,7 @@
         <p>Built with plain HTML &amp; CSS &bull
           <a href="https://github.com/AzureAltruist" target="_blank" rel="noopener">peek my code</a> ·
           <a href="admin.html">Admin</a>
+          <a href="{{ url('/projects/admin') }}">Admin</a>
         </p>
       </footer>
 

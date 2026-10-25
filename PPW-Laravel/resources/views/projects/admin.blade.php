@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin — Elmin's Portfolio</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/clock.js" defer></script>
-  <script src="js/crud.js" defer></script>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <script src="{{ asset('js./clock.js') }}" defer></script>
+  <script src="{{ asset('js/crud.js') }}" defer></script>
 </head>
 <body>
 
@@ -17,9 +17,9 @@
       <p class="clock"><span id="local-time"></span></p>
     </div>
     <nav>
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="admin.html" aria-current="page">Admin</a>
+      <a href="{{ url('/') }}">Home</a>
+      <a href="{{ url('/projects') }}">Projects</a>
+      <a href="{{ url('/projects/admin') }}">Admin</a>
     </nav>
     <p class="admin-note">Meant to run on localhost only.</p>
   </nav>
