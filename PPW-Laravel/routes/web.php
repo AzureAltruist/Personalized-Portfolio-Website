@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProjectController;
 
 // Home page
 Route::get('/', function () {
@@ -8,11 +9,7 @@ Route::get('/', function () {
 });
 
 // Projects index (list of all projects)
-Route::get('/projects', function() {
-    return view('projects.index');
-});
+Route::get('/projects', [ProjectController::class, 'index']);
 
 // Create project form (admin page)
-Route::get('/projects/admin', function() {
-    return view('projects.admin');
-});
+Route::get('/projects/admin', [ProjectController::class, 'create']);
