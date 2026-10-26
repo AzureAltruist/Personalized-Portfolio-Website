@@ -13,3 +13,5 @@ Route::get('/projects', [ProjectController::class, 'index']);
 
 // Create project form (admin page)
 Route::get('/projects/admin', [ProjectController::class, 'create']);
+
+Route::get('/projects/{project}', [ProjectController::class, 'show']);

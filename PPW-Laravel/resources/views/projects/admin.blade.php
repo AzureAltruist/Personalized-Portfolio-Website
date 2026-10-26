@@ -46,30 +46,22 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-started="2026-02-01" data-repo="https://github.com/AzureAltruist" data-desc="Semester project covering client/server architecture, distributed state, and interactive real-time features.">
-              <td>Interactive Distributed Software Systems</td>
-              <td>Java</td>
-              <td>In progress</td>
-              <td class="row-actions"><a href="#" class="edit-row">Edit</a><button type="button" class="delete-row link-btn">Delete</button></td>
-            </tr>
-            <tr data-started="2025-11-10" data-repo="https://github.com/AzureAltruist" data-desc="A set of scripts for the Bitburner programming game — automated money generation and market/stock trading logic.">
-              <td>Bitburner Automation Suite</td>
-              <td>JavaScript</td>
-              <td>Completed</td>
-              <td class="row-actions"><a href="#" class="edit-row">Edit</a><button type="button" class="delete-row link-btn">Delete</button></td>
-            </tr>
-            <tr data-started="2025-09-05" data-repo="https://github.com/AzureAltruist" data-desc="ER modelling, normalization, and query practice project.">
-              <td>Library Database Schema</td>
-              <td>SQL</td>
-              <td>Completed</td>
-              <td class="row-actions"><a href="#" class="edit-row">Edit</a><button type="button" class="delete-row link-btn">Delete</button></td>
-            </tr>
-            <tr data-started="2025-01-15" data-repo="https://github.com/AzureAltruist" data-desc="An earlier freshman-year project, kept for reference only.">
-              <td>Old Freshman Project</td>
-              <td>Python</td>
-              <td>Archived</td>
-              <td class="row-actions"><a href="#" class="edit-row">Edit</a><button type="button" class="delete-row link-btn">Delete</button></td>
-            </tr>
+            @forelse ($projects as $project)
+              <tr data-started="{{ $project->started }}" 
+                  data-repo="{{ $project->repo }}" 
+                  data-desc="{{ $project->desc }}">
+                <td>{{ $project->title }}</td>
+                <td>{{ $project->lang }}</td>
+                <td>{{ $project->status }}</td>
+                <td class="row-actions">
+                  <a href="{{ url('/projects/' . $project->id) }}" class="edit-row">View</a>
+                </td>
+              </tr>
+            @empty
+              <tr>
+                <td colspan="4">No projects recorded yet.</td>
+              </tr>
+            @endforelse
           </tbody>
         </table>
       </section>

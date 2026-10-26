@@ -70,38 +70,21 @@
       </div>
 
       <div class="grid">
-
-        <a class="card" href="#p-distributed-systems" data-status="in-progress" data-lang="java">
-          <p class="meta">In progress &bull; <span class="status-in-progress">Java</span></p>
-          <h3>Interactive Distributed Software Systems</h3>
-          <p>Third-semester team project on distributed, interactive application design.</p>
-        </a>
-
-        <a class="card" href="#p-bitburner" data-status="completed" data-lang="js">
-          <p class="meta">In progress &bull; <span class="status-in-progress">JavaScript</span></p>
-          <h3>Bitburner Automation Suite</h3>
-          <p>Money-making and market-automation scripts for the Bitburner programming game.</p>
-        </a>
-
-        <a class="card" href="#p-library-db" data-status="completed" data-lang="sql">
-          <p class="meta">Completed &bull; <span class="status-complete">SQL</span></p>
-          <h3>Library Database Schema</h3>
-          <p>ER modelling, normalization, and query practice project. Replace with your own.</p>
-        </a>
-
-        <a class="card" href="#p-claude-skill" data-status="planned" data-lang="py">
-          <p class="meta">In Planned &bull; <span class="status-planned">Python</span></p>
-          <h3>Claude Skill Builder</h3>
-          <p>A reusable skill for scaffolding new Claude tooling, built with the skill-creator approach.</p>
-        </a>
-
-        <a class="card" href="#p-portfolio" data-status="in-progress" data-lang="js">
-          <p class="meta">In progress &bull; <span class="status-in-progress">HTML/CSS</span></p>
-          <h3>This portfolio</h3>
-          <p>The CRUD portfolio site you're looking at right now — admin side still to come.</p>
-        </a>
-
-      </div>
+        @forelse ($projects as $project)
+          <a class="card" href="{{ url('/projects/' . $project->id) }}" 
+            data-status="{{ Str::slug($project->status) }}" 
+            data-lang="{{ strtolower($project->lang) }}">
+            <p class="meta">
+              {{ $project->status }} &bull; 
+              <span>{{ $project->lang }}</span>
+            </p>
+            <h3>{{ $project->title }}</h3>
+            <p>{{ Str::limit($project->desc, 90) }}</p>
+          </a>
+        @empty
+          <p class="lede">No projects found in the database.</p>
+        @endforelse
+    </div>
 
     </div>
   </main>
