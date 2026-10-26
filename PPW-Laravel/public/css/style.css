@@ -485,11 +485,25 @@ body:has(.panel:target) .backdrop {
 }
 
 .admin-table .row-actions a,
-.admin-table .row-actions button
-{
+.admin-table .row-actions button {
   font-size: 0.8rem;
+  font-weight: 400;
+  font-family: inherit;
   margin-right: 0.75rem;
   text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: inherit;
+}
+
+.admin-table .row-actions button.delete-row {
+  color: #ef4444;
+}
+
+.admin-table .row-actions button.delete-row:hover {
+  text-decoration: underline;
 }
 
 .admin-form {

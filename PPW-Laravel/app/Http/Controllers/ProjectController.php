@@ -53,4 +53,14 @@ class ProjectController extends Controller
         // 3. Redirect back to admin page with success message
         return redirect('/projects/admin')->with('success', 'Project created successfully!');
     }
+
+    // Remove specific project from storage
+    public function destroy(Project $project)
+    {
+        // Delete the record from SQLite
+        $project->delete();
+
+        // Redirect back to admin with success message
+        return redirect('/projects/admin')->with('success', 'Project deleted successfully!');
+    }
 }

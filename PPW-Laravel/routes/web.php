@@ -18,3 +18,5 @@ Route::get('/projects/{project}', [ProjectController::class, 'show']);
 
 
 Route::post('/projects', [ProjectController::class, 'store']);
+
+Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);

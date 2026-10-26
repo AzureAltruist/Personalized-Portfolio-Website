@@ -55,6 +55,13 @@
                 <td>{{ $project->status }}</td>
                 <td class="row-actions">
                   <a href="{{ url('/projects/' . $project->id) }}" class="edit-row">View</a>
+                  
+                  <!-- Delete Form -->
+                  <form action="{{ url('/projects/' . $project->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this project?');" style="display: inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="delete-row">Delete</button>
+                  </form>
                 </td>
               </tr>
             @empty
