@@ -19,6 +19,7 @@ class Project extends Model
         'started',
         'repo',
         'desc',
+        'image',
     ];
 
 

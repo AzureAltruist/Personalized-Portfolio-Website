@@ -47,10 +47,18 @@ class ProjectController extends Controller
             'started' => 'required|date',
             'repo'    => 'nullable|url',
             'desc'    => 'required|string|min:10',
+            'image'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
-        // 2. Create the project in the database
+        
+        // 2. Check if a file was uploaded, store it, and add path to data.
+        if ($request->hasFile('image')) {
+            // Save in storage/app/public/projects
+            $validated['image'] = $request->file('image')->store('projects', 'public');
+        }
+        
+        // 3.Create the project in the database
         Project::create($validated);
-        // 3. Redirect back to admin page with success message
+
         return redirect('/projects/admin')->with('success', 'Project created successfully!');
     }
 
@@ -62,5 +70,27 @@ class ProjectController extends Controller
 
         // Redirect back to admin with success message
         return redirect('/projects/admin')->with('success', 'Project deleted successfully!');
+    }
+
+    // Update/Edit specific Project from storage
+    public function update(Request $request, Project $project)
+    {
+        $validated = $request->validate([
+            'title'   => 'required|string|max:255',
+            'lang'    => 'required|string',
+            'status'  => 'required|string',
+            'started' => 'required|date',
+            'repo'    => 'nullable|url',
+            'desc'    => 'required|string|min:10',
+            'image'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('projects', 'public');
+        }
+
+        $project->update($validated);
+
+        return redirect('/projects/admin')->with('success', 'Project updated successfully!');
     }
 }

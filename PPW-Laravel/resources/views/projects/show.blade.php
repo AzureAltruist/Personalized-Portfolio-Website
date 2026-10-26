@@ -64,6 +64,13 @@
         </section>
       @endif
 
+      @if($project->image)
+        <div style="margin: 2rem 0;">
+          <img src="{{ asset('storage/' . $project->image) }}"
+            alt="{{ $project->title }} screenshot"
+            style="max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px;">
+        </div>
+      @endif
     </div>
   </main>
 

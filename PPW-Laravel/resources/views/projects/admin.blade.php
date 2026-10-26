@@ -6,7 +6,7 @@
   <title>Admin — Elmin's Portfolio</title>
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <script src="{{ asset('js./clock.js') }}" defer></script>
-  <script src="{{ asset('js/crud.js') }}" defer></script>
+  {{-- <script src="{{ asset('js/crud.js') }}" defer></script> --}}
 </head>
 <body>
 
@@ -56,6 +56,15 @@
                 <td class="row-actions">
                   <a href="{{ url('/projects/' . $project->id) }}" class="edit-row">View</a>
                   
+                  <a href="#" class="edit-row edit-btn" 
+                    data-id="{{ $project->id }}"
+                    data-title="{{ $project->title }}"
+                    data-lang="{{ $project->lang }}"
+                    data-status="{{ $project->status }}"
+                    data-started="{{ $project->started }}"
+                    data-repo="{{ $project->repo }}"
+                    data-desc="{{ $project->desc }}">Edit</a>                  
+                  
                   <!-- Delete Form -->
                   <form action="{{ url('/projects/' . $project->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this project?');" style="display: inline;">
                     @csrf
@@ -83,7 +92,7 @@
           </div>
         @endif
 
-        <form class="admin-form" action="{{ url('/projects') }}" method="POST">
+        <form class="admin-form" action="{{ url('/projects') }}" method="POST" enctype="multipart/form-data">
           @csrf
 
           <div>
@@ -134,6 +143,12 @@
             @error('desc') <span class="field-error">{{ $message }}</span> @enderror
           </div>
 
+          <div>
+            <label for="image">Project Image / Screenshot (optional)</label>
+            <input type="file" id="image" name="image" accept="image/*">
+            @error('image') <span class="field-error">{{ $message }}</span> @enderror
+          </div>
+
           <button class="btn" type="submit">Save project</button>
         </form>
       </section>
@@ -141,5 +156,50 @@
     </div>
   </main>
 
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.querySelector(".admin-form");
+      const cancelBtn = document.getElementById("cancel-edit");
+      const submitBtn = form.querySelector("button[type='submit']");
+      const baseAction = "{{ url('/projects') }}";
+      document.querySelectorAll(".edit-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          // 1. Populate the form inputs with data from the row
+          document.getElementById("title").value = this.dataset.title;
+          document.getElementById("lang").value = this.dataset.lang;
+          document.getElementById("status").value = this.dataset.status;
+          document.getElementById("started").value = this.dataset.started;
+          document.getElementById("repo").value = this.dataset.repo || "";
+          document.getElementById("desc").value = this.dataset.desc;
+          // 2. Change form action to PUT /projects/{id}
+          form.action = baseAction + "/" + this.dataset.id;
+          // 3. Add hidden _method=PUT input if not already present
+          let methodInput = form.querySelector("input[name='_method']");
+          if (!methodInput) {
+            methodInput = document.createElement("input");
+            methodInput.type = "hidden";
+            methodInput.name = "_method";
+            methodInput.value = "PUT";
+            form.prepend(methodInput);
+          }
+          submitBtn.textContent = "Update project";
+          if (cancelBtn) cancelBtn.hidden = false;
+          // Scroll down to the form
+          form.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", function () {
+          form.reset();
+          form.action = baseAction;
+          const methodInput = form.querySelector("input[name='_method']");
+          if (methodInput) methodInput.remove();
+          submitBtn.textContent = "Save project";
+          this.hidden = true;
+        });
+      }
+    });
+  </script>
 </body>
 </html>
