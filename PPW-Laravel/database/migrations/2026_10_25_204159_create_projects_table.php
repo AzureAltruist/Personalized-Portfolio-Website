@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('lang');
+            $table->string('status');
             $table->date('started');
             $table->string('repo')->nullable();
             $table->text('desc');
