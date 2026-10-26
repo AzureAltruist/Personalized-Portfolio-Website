@@ -539,7 +539,7 @@ body:has(.panel:target) .backdrop {
   margin-bottom: 1rem;
 }
 
-.form-feedback.succes {border-color: var(--accent); color: var(--accent);}
+.form-feedback.succes {border-color: #4ade4a; color: #4ade4a;}
 .form-feedback.error {border-color: var(--accent-warm); columns: var(--accent-warm);}
 
 .link-btn {

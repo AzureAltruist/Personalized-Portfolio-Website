@@ -68,45 +68,66 @@
 
       <section aria-labelledby="new-heading">
         <h2 id="new-heading">Add / edit project</h2>
-        <form class="admin-form">
+        <!-- Just for Success Feedback Message (Debugging) -->
+        
+        @if (session('success'))
+          <div class="form-feedback succes">
+            {{ session('success') }}
+          </div>
+        @endif
+
+        <form class="admin-form" action="{{ url('/projects') }}" method="POST">
+          @csrf
+
           <div>
             <label for="title">Title</label>
-            <input type="text" id="title" name="title" placeholder="Project title">
+            <input type="text" id="title" name="title" value="{{ old('title') }}" placeholder="Project title" required>
+            @error('title') <span class="field-error">{{ $message }}</span> @enderror
           </div>
+
           <div>
             <label for="lang">Language</label>
-            <select id="lang" name="lang">
-              <option value="" selected>Select Language</option>
-              <option>JavaScript</option>
-              <option>Python</option>
-              <option>Java</option>
-              <option>SQL</option>
+            <select id="lang" name="lang" required>
+              <option value="" disabled {{ old('lang') ? '' : 'selected' }}>Select Language</option>
+              <option value="JavaScript" {{ old('lang') == 'JavaScript' ? 'selected' : '' }}>JavaScript</option>
+              <option value="Python" {{ old('lang') == 'Python' ? 'selected' : '' }}>Python</option>
+              <option value="Java" {{ old('lang') == 'Java' ? 'selected' : '' }}>Java</option>
+              <option value="SQL" {{ old('lang') == 'SQL' ? 'selected' : '' }}>SQL</option>
             </select>
+            @error('lang') <span class="field-error">{{ $message }}</span> @enderror
           </div>
+
           <div>
             <label for="status">Status</label>
-            <select id="status" name="status">
-              <option value="" selected>Select Status</option>
-              <option>Completed</option>
-              <option>In Progress</option>
-              <option>Planned</option>
-              <option>Archived</option>
+            <select id="status" name="status" required>
+              <option value="" disabled {{ old('status') ? '' : 'selected' }}>Select Status</option>
+              <option value="Completed" {{ old('status') == 'Completed' ? 'selected' : '' }}>Completed</option>
+              <option value="In progress" {{ old('status') == 'In progress' ? 'selected' : '' }}>In progress</option>
+              <option value="Planned" {{ old('status') == 'Planned' ? 'selected' : '' }}>Planned</option>
+              <option value="Archived" {{ old('status') == 'Archived' ? 'selected' : '' }}>Archived</option>
             </select>
+            @error('status') <span class="field-error">{{ $message }}</span> @enderror
           </div>
+
           <div>
             <label for="started">Start date</label>
-            <input type="date" id="started" name="started">
+            <input type="date" id="started" name="started" value="{{ old('started') }}" required>
+            @error('started') <span class="field-error">{{ $message }}</span> @enderror
           </div>
+
           <div>
             <label for="repo">Repository / demo link</label>
-            <input type="url" id="repo" name="repo" placeholder="https://github.com/...">
+            <input type="url" id="repo" name="repo" value="{{ old('repo') }}" placeholder="https://github.com/...">
+            @error('repo') <span class="field-error">{{ $message }}</span> @enderror
           </div>
+
           <div>
             <label for="desc">Short description</label>
-            <textarea id="desc" name="desc" rows="4" placeholder="What is this project?"></textarea>
+            <textarea id="desc" name="desc" rows="4" placeholder="What is this project?" required>{{ old('desc') }}</textarea>
+            @error('desc') <span class="field-error">{{ $message }}</span> @enderror
           </div>
+
           <button class="btn" type="submit">Save project</button>
-          <button class="btn ghost" type="button" id="cancel-edit" hidden>Cancel edit</button>
         </form>
       </section>
 

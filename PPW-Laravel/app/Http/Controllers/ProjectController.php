@@ -35,4 +35,22 @@ class ProjectController extends Controller
             'project' => $project
         ]);
     }
+
+    // Store a newly created project in storage
+    public function store(Request $request)
+    {
+         // 1. Validate incoming form data
+        $validated = $request->validate([
+            'title'   => 'required|string|max:255',
+            'lang'    => 'required|string',
+            'status'  => 'required|string',
+            'started' => 'required|date',
+            'repo'    => 'nullable|url',
+            'desc'    => 'required|string|min:10',
+        ]);
+        // 2. Create the project in the database
+        Project::create($validated);
+        // 3. Redirect back to admin page with success message
+        return redirect('/projects/admin')->with('success', 'Project created successfully!');
+    }
 }
