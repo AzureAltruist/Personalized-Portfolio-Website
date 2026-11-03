@@ -573,3 +573,8 @@ body:has(.panel:target) .backdrop {
 @media (prefers-reduced-motion: reduce) {
   .panel, .backdrop, html { transition: none; scroll-behavior: auto; }
 }
+
+.rail nav button {
+  background: none; border: 0; padding: 0;
+  color: inherit; font: inherit; cursor: pointer; text-align: left;
+}

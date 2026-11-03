@@ -10,7 +10,7 @@
 </head>
 <body>
 
-  <nav class="rail" aria-label="Primary">
+  <nav class="rail" aria-label="Primary">  
     <div>
       <p class="name">Elmin P.</p>
       <p class="role">Software Engineering Student, SDU</p>      <p class="clock"><span id="local-time"></span></p>

@@ -9,7 +9,7 @@
 </head>
 <body>
 
-  <nav class="rail" aria-label="Primary">
+  <nav class="rail" aria-label="Primary"> 
     <div>
       <p class="name">Elmin Pitarevic</p>
       <p class="role">Software Engineering Student, SDU</p>

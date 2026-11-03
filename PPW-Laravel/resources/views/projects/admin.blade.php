@@ -11,6 +11,12 @@
 <body>
 
   <nav class="rail" aria-label="Primary">
+      <a href="{{ route('login') }}">Login</a>
+
+      <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit">Logout</button>
+      </form>
     <div>
       <p class="name">Elmin P.</p>
       <p class="role">Software Engineering Student, SDU</p>

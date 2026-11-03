@@ -14,6 +14,7 @@ class RegisterController extends Controller
         return view('auth.register');
     }
 
+    // function to store the new user in the database and log them in
     public function store(Request $request)
     {
         $validated = $request->validate([
