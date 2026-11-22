@@ -38,6 +38,10 @@
         </div>
 
         <button class="btn" type="submit">Create account</button>
+
+       <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 1rem;">
+        Already have an account? <a href="{{ route('login') }}">Log in here</a> &bull; <a href="{{ url('/') }}">Back to Home</a>
+      </p>
       </form>
     </div>
   </main>

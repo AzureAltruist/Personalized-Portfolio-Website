@@ -14,23 +14,28 @@ Route::get('/', function () {
 // Projects index (list of all projects)
 Route::get('/projects', [ProjectController::class, 'index']);
 
-// Create project form (admin page)
-Route::get('/projects/admin', [ProjectController::class, 'create']);
+// Guest only ROUTES (or non-logged users)
+Route::middleware('guest')->group(function () {
+    Route::get('register', [RegisterController::class, 'create'])->name('register');
+    Route::post('register', [RegisterController::class, 'store']);
 
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store']);
+});
+
+// Authenticated only ROUTES (or logged users)
+Route::middleware('auth')->group(function () {
+    // Admin creation page
+    Route::get('/projects/admin', [ProjectController::class, 'create'])->name('projects.admin');
+
+    // Resources operations (Store, update, delete and such)
+    Route::post('/projects', [ProjectController::class, 'store']);
+    Route::put('/projects/{project}', [ProjectController::class, 'update']);
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
+
+    // Logout
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+});
+
+// Show a specific project
 Route::get('/projects/{project}', [ProjectController::class, 'show']);
-
-
-Route::post('/projects', [ProjectController::class, 'store']);
-
-Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
-
-Route::put('/projects/{project}', [ProjectController::class, 'update']);
-
-// Route for registration
-Route::get('/register', [RegisterController::class,'create'])->name('register');
-Route::post('/register', [RegisterController::class,'store']);
-
-// Routes for login
-Route::get('/login', [LoginController::class,'create'])->name('login')->middleware('guest');
-Route::post('/login', [LoginController::class,'store'])->middleware('guest');
-Route::post('/logout', [LoginController::class,'destroy'])->name('logout')->middleware('auth');

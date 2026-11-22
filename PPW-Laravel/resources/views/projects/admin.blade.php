@@ -17,24 +17,32 @@
       <p class="clock"><span id="local-time"></span></p>
     </div>
     <nav>
-      @auth 
-      <a href="{{ url('/projects/admin') }}">Admin</a>
-      <span>{{ Auth::user()->name}}</span>
-
-      <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <a href ="{{ route('logout') }}">Logout</a>
-      </form>
-      @endauth
-      <br>
-      <br>
-      <br>
-      <br>
-      <br>
-
       <a href="{{ url('/') }}">Home</a>
       <a href="{{ url('/projects') }}">Projects</a>
-      
+
+      {{-- Authentication Section --}}
+      <div class="auth-section", style="margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem;"></div>
+      @auth
+        {{-- Displaying user's name --}}
+        <p style="front-size: 0.85rem; color: var(--ink-soft); margin 0 0 0.5rem;">
+        Logged in as: <strong style="color: var(--accent);"></strong>{{ Auth::user()->name }}</strong>
+        </p>
+
+        {{-- Logout form --}}
+        <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+          @csrf
+          <button type="submit" class="link-btn" style="color: #ef4444; font-size: 0.85rem; background: none; border: none; cursor: pointer; padding: 0;">
+          Logout
+          </button>
+        </form>
+      @endauth
+
+      @guest
+      <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem;">
+        <a href="{{ route('login') }}">Log in</a>
+        <a href="{{ route('register') }}" style="color: var(--ink-soft);">Register</a>
+      </div>
+    @endguest
 
     </nav>
     <p class="admin-note">Meant to run on localhost only.</p>
