@@ -16,11 +16,29 @@
       <p class="clock"><span id="local-time"></span></p>
     </div>
     <nav>
+      @auth 
+      <a href="{{ url('/projects/admin') }}">Admin</a>
+      <span>{{ Auth::user()->name}}</span>
+
+      <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit">Logout</button>
+      </form>
+      @endauth
+
+      @guest
+      <a href="{{ route('register') }}">Register</a>
+      <a href="{{ route('login') }}">Login</a>
+      @endguest
+      <br>
+      <br>
+      <br>
+      <br>
+
       <a href="{{ url('/') }}">Home</a>
       <a href="{{ url('/projects') }}">Projects</a>
-      @auth
-      <a href="{{ url('/projects/admin') }}">Admin</a>
-      @endauth
+      
+
     </nav>
     <div class="socials">
       <a href="https://github.com/AzureAltruist" target="_blank" rel="noopener">GitHub</a>

@@ -11,24 +11,31 @@
 <body>
 
   <nav class="rail" aria-label="Primary">
-      @guest
-      <a href="{{ route('login') }}">Login</a>
-      @endguest
-      @auth
-      <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit">Logout</button>
-      </form>
-      @endauth
     <div>
       <p class="name">Elmin P.</p>
       <p class="role">Software Engineering Student, SDU</p>
       <p class="clock"><span id="local-time"></span></p>
     </div>
     <nav>
+      @auth 
+      <a href="{{ url('/projects/admin') }}">Admin</a>
+      <span>{{ Auth::user()->name}}</span>
+
+      <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <a href ="{{ route('logout') }}">Logout</a>
+      </form>
+      @endauth
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+
       <a href="{{ url('/') }}">Home</a>
       <a href="{{ url('/projects') }}">Projects</a>
-      <a href="{{ url('/projects/admin') }}">Admin</a>
+      
+
     </nav>
     <p class="admin-note">Meant to run on localhost only.</p>
   </nav>
