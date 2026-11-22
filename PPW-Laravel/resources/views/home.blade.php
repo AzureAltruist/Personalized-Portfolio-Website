@@ -18,7 +18,9 @@
     <nav>
       <a href="{{ url('/') }}">Home</a>
       <a href="{{ url('/projects') }}">Projects</a>
+      @auth
       <a href="{{ url('/projects/admin') }}">Admin</a>
+      @endauth
     </nav>
     <div class="socials">
       <a href="https://github.com/AzureAltruist" target="_blank" rel="noopener">GitHub</a>

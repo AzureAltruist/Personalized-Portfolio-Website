@@ -31,6 +31,6 @@ Route::get('/register', [RegisterController::class,'create'])->name('register');
 Route::post('/register', [RegisterController::class,'store']);
 
 // Routes for login
-Route::get('/login', [LoginController::class,'create'])->name('login');
-Route::post('/login', [LoginController::class,'store']);
-Route::post('/logout', [LoginController::class,'destroy'])->name('logout');
+Route::get('/login', [LoginController::class,'create'])->name('login')->middleware('guest');
+Route::post('/login', [LoginController::class,'store'])->middleware('guest');
+Route::post('/logout', [LoginController::class,'destroy'])->name('logout')->middleware('auth');
