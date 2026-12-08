@@ -37,5 +37,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
 
+// Partial view for projects list (AJAX)
+Route::get('/projects/partial', [ProjectController::class, 'partial']);
+
 // Show a specific project
 Route::get('/projects/{project}', [ProjectController::class, 'show']);

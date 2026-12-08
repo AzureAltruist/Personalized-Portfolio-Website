@@ -18,6 +18,15 @@ class ProjectController extends Controller
         ]);
     }
 
+    public function partial()
+    {
+        $projects = Project::all();
+
+        return view('projects._list', [
+            'projects' => $projects
+        ]);
+    }
+
     // Show the form for making/editting new projects (admin page).
     public function create()
     {

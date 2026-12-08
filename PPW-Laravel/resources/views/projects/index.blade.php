@@ -96,22 +96,15 @@
         </div>
       </div>
 
-      <div class="grid">
-        @forelse ($projects as $project)
-          <a class="card" href="{{ url('/projects/' . $project->id) }}" 
-            data-status="{{ Str::slug($project->status) }}" 
-            data-lang="{{ strtolower($project->lang) }}">
-            <p class="meta">
-              {{ $project->status }} &bull; 
-              <span>{{ $project->lang }}</span>
-            </p>
-            <h3>{{ $project->title }}</h3>
-            <p>{{ Str::limit($project->desc, 90) }}</p>
-          </a>
-        @empty
-          <p class="lede">No projects found in the database.</p>
-        @endforelse
-    </div>
+      <div style="margin-bottom: 1.25rem;">
+        <button type="button" class="btn" onclick="reloadProject()">
+          Reload Projects (Partial View)
+        </button>
+      </div>
+
+      <div class="grid" id="projects-container">
+        @include('projects._list')
+      </div>
 
     </div>
   </main>
@@ -175,6 +168,19 @@
     </p>
     <a class="btn" href="https://github.com/AzureAltruist" target="_blank" rel="noopener">View on GitHub</a>
   </aside>
+
+  <script>
+    async function reloadProject() {
+      const container = document.getElementById('projects-container');
+      try {
+        const response = await fetch('{{ url('/projects/partial') }}');
+        if (!response.ok) throw new Error ('Failed to laod partial view');
+        container.innerHTML = await response.text();
+      } catch (error) {
+        console.error('Error reloading project:', error);
+      }
+    }
+  </script>
 
 </body>
 </html>
