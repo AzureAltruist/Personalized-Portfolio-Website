@@ -18,6 +18,7 @@ class ProjectController extends Controller
         ]);
     }
 
+    // Display partial view of all projects (for AJAX reload).
     public function partial()
     {
         $projects = Project::all();
@@ -25,6 +26,12 @@ class ProjectController extends Controller
         return view('projects._list', [
             'projects' => $projects
         ]);
+    }
+
+    // Function to return all projects in JSON format (for API purpose).
+    public function json()
+    {
+        return response()->json(Project::all());
     }
 
     // Show the form for making/editting new projects (admin page).

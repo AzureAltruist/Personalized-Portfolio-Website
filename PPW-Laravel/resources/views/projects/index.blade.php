@@ -96,11 +96,19 @@
         </div>
       </div>
 
+      <!-- Button to reload projects list via AJAX -->
       <div style="margin-bottom: 1.25rem;">
         <button type="button" class="btn" onclick="reloadProject()">
           Reload Projects (Partial View)
         </button>
+        
+        <!-- Button to fetch #projects in JSON format -->
+        <button type="button" class="btn" onclick="reloadProjectsJson()">
+          Reload Projects (JSON)
+        </button>
+
       </div>
+
 
       <div class="grid" id="projects-container">
         @include('projects._list')
@@ -178,6 +186,57 @@
         container.innerHTML = await response.text();
       } catch (error) {
         console.error('Error reloading project:', error);
+      }
+    }
+  </script>
+
+  <script>
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text ?? '';
+      return div.innerHTML;
+    }
+
+    function slugify(text) {
+      return String(text ?? '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    async function reloadProjectsJson() {
+      const container = document.getElementById('projects-container');
+      try {
+        const response = await fetch('{{ url('/projects/json') }}');
+        if (!response.ok) throw new Error('Failed to load JSON');
+        const projects = await response.json();
+
+        if (!projects.length) {
+          container.innerHTML = '<p class="lede">No projects found in the database.</p>';
+          return;
+        }
+
+        container.innerHTML = projects.map(project => {
+          const desc = (project.desc ?? '').length > 90
+            ? project.desc.slice(0, 90) + '...'
+            : (project.desc ?? '');
+
+          return `
+            <a class="card" href="{{ url('/projects') }}/${project.id}"
+              data-status="${slugify(project.status)}"
+              data-lang="${escapeHtml((project.lang ?? '').toLowerCase())}">
+              <p class="meta">
+                ${escapeHtml(project.status)} &bull;
+                <span>${escapeHtml(project.lang)}</span>
+              </p>
+              <h3>${escapeHtml(project.title)}</h3>
+              <p>${escapeHtml(desc)}</p>
+            </a>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error(err);
       }
     }
   </script>

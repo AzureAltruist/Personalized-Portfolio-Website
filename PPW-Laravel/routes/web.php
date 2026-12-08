@@ -40,5 +40,8 @@ Route::middleware('auth')->group(function () {
 // Partial view for projects list (AJAX)
 Route::get('/projects/partial', [ProjectController::class, 'partial']);
 
+// Return all projects in JSON format (for API purpose)
+Route::get('/projects/json', [ProjectController::class, 'json']);
+
 // Show a specific project
 Route::get('/projects/{project}', [ProjectController::class, 'show']);
